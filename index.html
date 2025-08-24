@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekam Medis</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2563eb"/>
+  <style>
+    body { font-family: sans-serif; background:#f3f4f6; padding:20px; }
+    h1 { text-align:center; }
+    label { display:block; margin-top:10px; font-weight:bold; }
+    input, select, textarea { width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:8px; }
+    .checkbox-group { display:flex; gap:15px; margin-top:5px; }
+    .btn { margin-top:20px; padding:10px; border:none; border-radius:10px; background:#2563eb; color:white; width:100%; font-size:16px; }
+    .triase { display:flex; align-items:center; gap:5px; }
+    .box { width:15px; height:15px; border-radius:4px; }
+    .hijau { background:green; } .kuning { background:gold; } .merah { background:red; }
+  </style>
+</head>
+<body>
+  <h1>Rekam Medis Pasien IGD PKM Jatiwangi</h1>
+  <form id="rekamForm">
+    <label>No</label>
+    <input name="no" required />
+    <label>Tanggal</label>
+    <input type="date" name="tanggal" required />
+    <label>No RM</label>
+    <input name="no_rm" required />
+    <label>Nama</label>
+    <input name="nama" required />
+    <label>Alamat</label>
+    <input name="alamat" />
+    <label>Umur</label>
+    <input type="number" name="umur" />
+    <label>L/P</label>
+    <select name="gender">
+      <option value="">-- pilih --</option>
+      <option value="L">L</option>
+      <option value="P">P</option>
+    </select>
+    <label>No BPJS</label>
+    <input name="no_bpjs" />
+
+    <label>Kondisi Pasien (Triase)</label>
+    <div class="checkbox-group">
+      <label class="triase"><div class="box hijau"></div><input type="radio" name="triase" value="Hijau"> Hijau</label>
+      <label class="triase"><div class="box kuning"></div><input type="radio" name="triase" value="Kuning"> Kuning</label>
+      <label class="triase"><div class="box merah"></div><input type="radio" name="triase" value="Merah"> Merah</label>
+    </div>
+
+    <label>Cara Pembayaran</label>
+    <div class="checkbox-group">
+      <label><input type="radio" name="pembayaran" value="Umum"> Umum</label>
+      <label><input type="radio" name="pembayaran" value="JKN"> JKN</label>
+      <label><input type="radio" name="pembayaran" value="Gratis"> Gratis</label>
+    </div>
+
+    <label>Keluhan</label>
+    <textarea name="keluhan"></textarea>
+    <label>Terapi</label>
+    <textarea name="terapi"></textarea>
+
+    <label>Keterangan</label>
+    <div class="checkbox-group">
+      <label><input type="radio" name="keterangan" value="Pulang"> Pulang</label>
+      <label><input type="radio" name="keterangan" value="Rawat"> Rawat</label>
+      <label><input type="radio" name="keterangan" value="Rujuk"> Rujuk</label>
+    </div>
+
+    <button type="submit" class="btn">Simpan Data</button>
+  </form>
+
+  <script>
+    // Simpan data di localStorage
+    const form = document.getElementById("rekamForm");
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      let pasien = JSON.parse(localStorage.getItem("pasien") || "[]");
+      pasien.push(data);
+      localStorage.setItem("pasien", JSON.stringify(pasien));
+      alert("Data pasien berhasil disimpan!");
+      form.reset();
+    });
+
+    // Daftarkan service worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
